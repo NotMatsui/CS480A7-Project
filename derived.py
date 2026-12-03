@@ -45,7 +45,7 @@ with open ('ind_vars.csv', 'r', encoding= 'utf-8') as rawfile:
             commit_delay = []
             for commit in pr["commits"]:
                 commit_time = datetime.datetime.fromisoformat(commit["at"].replace("Z", "+00:00"))
-                review_delay_commits = 0
+                review_delay_commits = None
                 if pr["reviews"]:
                     for review in pr["reviews"]:
                         if review["author"] != pr["author"]:
@@ -55,7 +55,7 @@ with open ('ind_vars.csv', 'r', encoding= 'utf-8') as rawfile:
                         if review_time > commit_time:
                             review_delay_commits = (review_time - commit_time).total_seconds()
                             break
-                comment_delay_commits = 0
+                comment_delay_commits = None
                 if pr["comments"]:
                     for comment in pr["comments"]:
                         if comment["author"] != pr["author"]:
@@ -65,12 +65,12 @@ with open ('ind_vars.csv', 'r', encoding= 'utf-8') as rawfile:
                         if comment_time > commit_time:
                             comment_delay_commits = (comment_time - commit_time).total_seconds()
                             break  
-                if comment_delay_commits != 0 and review_delay_commits != 0:
+                if comment_delay_commits is not None and review_delay_commits is not None:
                     if comment_delay_commits > review_delay_commits:
                         commit_delay.append(review_delay_commits)
                     else:
                         commit_delay.append(comment_delay_commits)
-                elif comment_delay_commits == 0:
+                elif comment_delay_commits is None:
                     commit_delay.append(review_delay_commits)
                 else:
                     commit_delay.append(comment_delay_commits)
@@ -103,10 +103,10 @@ with open ('ind_vars.csv', 'r', encoding= 'utf-8') as rawfile:
                         commit_delay_reviews = 0
                         for commit in pr["commits"]:
                             commit_time = datetime.datetime.fromisoformat(commit["at"].replace("Z", "+00:00"))
-                        if commit_time > review_time:
-                            commit_delay_reviews = (commit_time - review_time).total_seconds()
-                            feedback_delay_reviews.append(commit_delay_reviews)
-                            break
+                            if commit_time > review_time:
+                                commit_delay_reviews = (commit_time - review_time).total_seconds()
+                                feedback_delay_reviews.append(commit_delay_reviews)
+                                break
                 pr["feedback_delay_reviews"] = feedback_delay_reviews
             else:
                 pr["feedback_delay_reviews"] = []
