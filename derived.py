@@ -1,20 +1,14 @@
 import csv
 import json
 import datetime
-from statistics import median
 
 import pandas as pd
 
 OUT_FLAT = "final_analysis_dataset.csv"  # one row per PR, like cleaned_prs.csv
 
 EVENTS = ["comments", "reviews", "review_comments", "commits"]  # lists of events -> counts
-DELAYS = ["commit_delay", "feedback_delay_comments", "feedback_delay_reviews"]  # lists of seconds
-
-
-# Median of the delays that exist (None = nothing came after). None if there are none
-def median_of(delays):
-    delays = [d for d in delays if d is not None]
-    return median(delays) if delays else None
+DELAYS = ["commit_delay", "feedback_delay_comments", "feedback_delay_reviews"]  # lists of seconds (only kept in analysis_ready.csv)
+DROP = ["code_churn", "weekday", "change_scope"]  # not kept in the flat table
 
 
 with open ('ind_vars.csv', 'r', encoding= 'utf-8') as rawfile:
@@ -130,18 +124,15 @@ with open ('ind_vars.csv', 'r', encoding= 'utf-8') as rawfile:
 
 # Save: analysis_ready.csv above has the full data (one JSON object per line).
 # Here is the small one-row-per-PR table: each list of events becomes a count (like cleaned_prs.csv),
-# and each list of delays becomes how many delays there were plus their median
+# the delay lists, code_churn, weekday and change_scope are left out, so the columns match cleaned_prs.csv plus TTFR
 df = pd.read_json("analysis_ready.csv", lines=True, dtype=False, convert_dates=False)
 
-flat = df.drop(columns=EVENTS + DELAYS)
+flat = df.drop(columns=EVENTS + DELAYS + DROP)
 flat["status"] = "closed_unmerged"
 flat.loc[df["merged_at"].notna(), "status"] = "merged"
 flat.loc[df["merged_at"].isna() & df["closed_at"].isna(), "status"] = "open"
 for col in EVENTS:
     flat["n_" + col] = df[col].str.len()
-for col in DELAYS:
-    flat["n_" + col] = df[col].apply(lambda delays: sum(d is not None for d in delays))
-    flat[col + "_median"] = df[col].apply(median_of)
 flat.to_csv(OUT_FLAT, index=False)
 
 print(f"FINISHED - {len(flat)} PRs in analysis_ready.csv and {OUT_FLAT}")
