@@ -7,6 +7,16 @@ import pandas as pd
 from rabbit_ng import run_rabbit
 from rabbit_ng.errors import RabbitErrors
 
+# @inproceedings{RABBIT,
+# author = {Chidambaram, Natarajan and Mens, Tom and Decan, Alexandre},
+# title = {RABBIT: A tool for identifying bot accounts based on their recent GitHub event history},
+# year = {2024},
+# publisher = {ACM},
+# doi = {https://doi.org/10.1145/3643991.3644877},
+# booktitle = {21st International Conference on Mining Software Repositories (MSR)}
+# }
+# This tool RABBIT-ng is made by the above authors and sources.
+
 IN_PATH = "PRs/Full_data"
 DETECTED_BOTS = "detected_bots.txt"
 LOG = "rabbit_results.jsonl"  # cache: one line per account RABBIT already answered for
