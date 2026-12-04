@@ -1,4 +1,5 @@
 # CS480A7-Project
+Newest Version is available at https://github.com/NotMatsui/CS480A7-Project
 
 ## Local Setup
 First export your github token as a enviroment variable
