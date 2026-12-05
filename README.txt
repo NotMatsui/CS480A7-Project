@@ -62,6 +62,9 @@ After exclusions: 53,633
 
 Final observations: 53,633
 
-Validation Sample: 20
+Validation Sample:
+Time Calculation Validation sample: 20
+RABBIT-ng Validation sample: 344
 
-Observations used in the analysis: 4 which is time between commits, reviews, comments, and the opening of a PR
+Observations used in the analysis: 
+Time Calculation Observation: 4 which is time between commits, reviews, comments, and the opening of a PR
