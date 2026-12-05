@@ -61,3 +61,7 @@ After observation-period filter: 61446
 After exclusions: 53,633
 
 Final observations: 53,633
+
+Validation Sample: 20
+
+Observations used in the analysis: 4 which is time between commits, reviews, comments, and the opening of a PR
