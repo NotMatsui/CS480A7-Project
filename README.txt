@@ -8,6 +8,7 @@ run bot_detection.py
 run clean.py
 run independent.py
 run derived.py
+run graphs.py
 
 ## Ssh'd to lab machine setup
 - in project root run pip install python-dotenv
@@ -40,6 +41,17 @@ run "python derived.py"
 - review_comments.csv which is one row per inline review comment and covers for n_review_comments and relates by PR number
 - commits.csv which is one row per commit and covers for n_commits and relates by PR number
 - feedback_delays.csv which is one row oer feedback delay and covers for feedback_delay_comments and feedback_delay_reviews and relates by PR number
+
+# Graph Generation
+works on Python 3.9
+Make sure to have run all other functions before graphs.py to have accurate graphs
+run "python graphs.py"
+- The script loads analysis_ready.csv and then generates twelve graphs examining relationships between pull request characteristics and feedback measures
+- Pull Request Characteristics include: code churn, weekday, and change scope
+- Feedback measurements include: Comment-to-commit time, review-to-commit time, time to first human response, and commit-to-reivew time
+- Scatter plots to visualize relationships between pull request characteristics and feedback
+- Median trend lines to illustrate general patterns while reducing the influence of extreme values
+- Full-scale and zoomed versions to make highly skewed distributions easier to examine
 
 
 Artifacts retrieved: 66,504
