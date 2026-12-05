@@ -135,6 +135,28 @@ for col in EVENTS:
     flat["n_" + col] = df[col].str.len()
 flat.to_csv(OUT_FLAT, index=False)
 
-print(f"FINISHED - {len(flat)} PRs in analysis_ready.csv and {OUT_FLAT}")
+# One extra CSV per nested list
+#  one row per event with the PR "number" as a column
+
+
+# so basically it joins back to final_analysis_dataset.csv 
+for col in EVENTS:
+    rows = []
+    for number, events, delays in zip(df["number"], df[col], df["commit_delay"]):
+        for i, event in enumerate(events):
+            row = {"number": number, **event}
+            if col == "commits":
+                row["commit_delay"] = delays[i]  # commit_delay has one entry per commit, same order
+            rows.append(row)
+    pd.DataFrame(rows).to_csv(f"{col}.csv", index=False)
+
+# The two feedback delay lists don't line up with a specific event, so they go in one long table
+rows = []
+for col in ["feedback_delay_comments", "feedback_delay_reviews"]:
+    for number, delays in zip(df["number"], df[col]):
+        rows += [{"number": number, "kind": col, "delay_seconds": d} for d in delays]
+pd.DataFrame(rows).to_csv("feedback_delays.csv", index=False)
+
+print(f"FINISHED - {len(flat)} PRs in analysis_ready.csv and {OUT_FLAT}, plus one CSV per nested list")
 
             

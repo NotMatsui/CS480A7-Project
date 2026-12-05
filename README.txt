@@ -30,6 +30,17 @@ run "python independent.py"
 works on python 3.9.25
 run "python derived.py"
 
+#### Derived also is in charge of making the final analysis ready dataset which it does the following for us:
+- Creates analysis_ready.csv which is the jsonl version of the csv file
+- Creates final_analysis-dataset.csv this is the flat table csv for our final dataset
+- Creates the following csv's to support the final dataset:
+- comments.csv which is one row per PR commen. Covers for n_comments and relates by PR number
+- reviews.csv which is one row per review and covers for n_reviews and relates by PR number
+- review_comments.csv which is one row per inline review comment and covers for n_review_comments and relates by PR number
+- commits.csv which is one row per commit and covers for n_commits and relates by PR number
+- feedback_delays.csv which is one row oer feedback delay and covers for feedback_delay_comments and feedback_delay_reviews and relates by PR number
+
+
 Artifacts retrieved: 66,504
 
 After observation-period filter: 61446
