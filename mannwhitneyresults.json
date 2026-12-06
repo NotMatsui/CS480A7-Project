@@ -1,31 +1,39 @@
 {
-    "null hypothesis": "Pull requests opened on weekends did not have a significantly different per-PR median delays than pull requests opened on weekdays",
+    "null hypothesis": "The distributions of per-PR delays are the same for pull requests opened on weekends and on weekdays",
     "TTFR": {
+        "N weekdays": 51578,
+        "N weekends": 4958,
         "median_weekdays": "4.2h",
-        "weekends": "23.533h",
+        "median_weekends": "23.5h",
         "U": "167453443",
         "p": "6.79e-285",
         "Cliff's delta": "0.310"
     },
     "commit_delay_pr_median": {
-        "median_weekdays": "1.1h",
-        "weekends": "5.964h",
-        "U": "150988113",
-        "p": "2.53e-102",
-        "Cliff's delta": "0.185"
+        "N weekdays": 50546,
+        "N weekends": 4862,
+        "median_weekdays": "1.2h",
+        "median_weekends": "6.8h",
+        "U": "146306095",
+        "p": "3.31e-107",
+        "Cliff's delta": "0.191"
     },
     "feedback_delay_comments_pr_median": {
-        "median_weekdays": "0.7h",
-        "weekends": "1.263h",
-        "U": "36722070",
-        "p": "5.22e-02",
-        "Cliff's delta": "0.022"
+        "N weekdays": 15214,
+        "N weekends": 1511,
+        "median_weekdays": "56.4h",
+        "median_weekends": "65.5h",
+        "U": "11992074",
+        "p": "5.41e-03",
+        "Cliff's delta": "0.043"
     },
     "feedback_delay_reviews_pr_median": {
-        "median_weekdays": "0.0h",
-        "weekends": "0.000h",
-        "U": "119954472",
-        "p": "2.05e-01",
-        "Cliff's delta": "-0.010"
+        "N weekdays": 24888,
+        "N weekends": 2256,
+        "median_weekdays": "20.7h",
+        "median_weekends": "26.8h",
+        "U": "29980952",
+        "p": "8.71e-08",
+        "Cliff's delta": "0.068"
     }
 }
