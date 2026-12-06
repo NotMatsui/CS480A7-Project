@@ -1,5 +1,5 @@
 """
-Purpose of this script is to conduct a Mann-Whitney U-test on a weekday (Tuesday) and the weekend (Saturday) to see
+Purpose of this script is to conduct a Mann-Whitney U-test on The weekdays group (M-F) and the weekend group (Sat, Sun) to see
 if the delays are different
 
 """
@@ -15,7 +15,7 @@ df["weekends"] = df["created_at"].dt.dayofweek >= 5
 # This function will calculate the median for a measure for 1 PR
 def per_pr_median(measure):
     if isinstance(measure, list):
-        vals = [x for x in measure if x is not None and x >= 0]
+        vals = [x for x in measure if x is not None and x > 0]
         return np.median(vals) if vals else np.nan
     return measure
 
@@ -26,18 +26,22 @@ MEASURES = ["TTFR", "commit_delay_pr_median", "feedback_delay_comments_pr_median
 pvals = []
 
 res = {}
-res["null hypothesis"] = "Pull requests opened on weekends did not have a significantly different per-PR median delays than pull requests opened on weekdays"
+res["null hypothesis"] = "The distributions of per-PR delays are the same for pull requests opened on weekends and on weekdays"
 
 for m in MEASURES:
+    # drop empty, nan, none, etc
     weekdays = df.loc[~df["weekends"], m].dropna()
     weekends = df.loc[df["weekends"], m].dropna()
+
     u, p = mannwhitneyu(weekends, weekdays, alternative="two-sided")
     cliffs_delta = 2 * u / (len(weekends) * len(weekdays)) - 1
     pvals.append(p)
 
     res[m] = {}
+    res[m]["N weekdays"] = len(weekdays)
+    res[m]["N weekends"] = len(weekends)
     res[m]["median_weekdays"] = f"{weekdays.median()/3600:.1f}h"
-    res[m]["weekends"] = f"{weekends.median()/3600:.3f}h"
+    res[m]["median_weekends"] = f"{weekends.median()/3600:.1f}h"
     res[m]["U"] = f"{u:.0f}"
     res[m]["p"] = f"{p:.2e}"
     res[m]["Cliff's delta"] = f"{cliffs_delta:.3f}"
